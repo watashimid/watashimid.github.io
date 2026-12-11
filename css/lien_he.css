@@ -1,0 +1,93 @@
+.contact-layout {
+  display: grid; grid-template-columns: 400px 1fr;
+  gap: 22px; align-items: start;
+  max-width: 1020px; margin: 0 auto;
+}
+
+/* ---------- CONTACT CARD ---------- */
+.contact-card { text-align: center; padding: 34px 28px; position: relative; overflow: hidden; }
+.contact-card::before {
+  content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 260px; height: 160px; border-radius: 50%;
+  background: var(--tint);
+}
+.contact-avatar { position: relative; width: 118px; height: 118px; margin: 0 auto 16px; }
+.contact-avatar-img { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; animation: floaty 3s ease-in-out infinite; }
+.contact-online {
+  position: absolute; bottom: 6px; right: 8px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--success); border: 3.5px solid var(--card);
+}
+.contact-name { font-size: 24px; font-weight: 800; letter-spacing: -.4px; position: relative; }
+.contact-role { color: var(--text-soft); font-size: 14px; margin: 6px 0 22px; position: relative; }
+
+.contact-phone-box {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 15px 18px;
+  text-align: left; margin-bottom: 16px; position: relative;
+}
+.phone-icon {
+  width: 48px; height: 48px; border-radius: 15px; flex-shrink: 0;
+  background: var(--success-soft); color: var(--success);
+  display: grid; place-items: center;
+}
+.phone-icon svg { width: 23px; height: 23px; }
+.phone-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-faint); text-transform: uppercase; letter-spacing: .5px; }
+.phone-number { font-size: 21px; font-weight: 800; letter-spacing: .5px; }
+
+.contact-actions { display: flex; gap: 11px; position: relative; }
+.contact-note { font-size: 12.5px; color: var(--text-faint); margin-top: 15px; position: relative; }
+
+/* ---------- GIỚI THIỆU ---------- */
+.contact-side { display: flex; flex-direction: column; gap: 20px; }
+.about-card p { font-size: 14.5px; line-height: 1.65; color: var(--text-soft); margin-bottom: 12px; }
+.about-card p b { color: var(--text); }
+.feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 16px; }
+.feature-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 14px 15px;
+  transition: transform .2s ease;
+}
+.feature-item:hover { transform: translateY(-3px); }
+.fi-icon {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 19px;
+}
+.feature-item b { display: block; font-size: 14.5px; margin-bottom: 3px; }
+.feature-item span { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; display: block; }
+
+/* ---------- NHÓM THỰC HIỆN ---------- */
+.team-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.team-row b { font-size: 16px; }
+.team-row p { font-size: 13px; color: var(--text-soft); margin-top: 2px; }
+.team-note { font-size: 13.5px; color: var(--text-soft); line-height: 1.6; margin-bottom: 14px; }
+.tech-badges { display: flex; gap: 7px; flex-wrap: wrap; }
+
+/* ---------- FAQ / MẸO ---------- */
+.faq-item {
+  font-size: 13.5px; color: var(--text-soft); line-height: 1.6;
+  padding: 10px 0; border-bottom: 1px dashed var(--border);
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-item b { color: var(--text); }
+.faq-item code {
+  background: var(--primary-soft); color: var(--primary);
+  padding: 2px 8px; border-radius: 7px; font-size: 12.5px;
+  font-family: 'Consolas', monospace; word-break: break-all;
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer { text-align: center; padding: 34px 0 10px; }
+.site-footer p:first-child { font-weight: 800; font-size: 15px; }
+.site-footer p:last-child { font-size: 12.5px; margin-top: 5px; }
+
+.contact-only-page { max-width: 700px; min-height: calc(100vh - 150px); display: flex; flex-direction: column; justify-content: center; }
+.contact-only-card { position: relative; display: flex; align-items: center; flex-direction: column; gap: 7px; }
+.contact-only-card .contact-online { top: 122px; right: calc(50% - 57px); }
+.contact-only-card .contact-name { margin-top: 2px; }
+.contact-only-card .contact-phone-box { width: min(100%, 360px); }
+.contact-only-card .contact-actions { width: min(100%, 420px); }
+@container viewport (max-width: 600px) { .contact-only-card .contact-actions { flex-direction: column; } }
+.contact-only-card .contact-online { top: auto; right: 8px; bottom: 6px; }

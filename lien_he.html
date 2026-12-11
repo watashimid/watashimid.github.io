@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniSpace — Liên hệ | Contact</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('unispace_theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/lien_he.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </span>
+        <span class="logo-text">Uni<em>Space</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a>
+        <a href="expense.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+          Smart Expense
+        </a>
+        <a href="schedule.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Smart Schedule
+        </a>
+        <a href="lien_he.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Liên hệ
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="Đổi theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="chatBtn" title="Mở UniBot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="icon-btn language-toggle" type="button" data-lang-toggle title="Switch to English" aria-label="Switch to English">EN</button>
+        <div class="avatar-wrap">
+          <button class="avatar" id="avatarBtn" title="Tài khoản demo">SA</button>
+          <div class="avatar-menu" id="avatarMenu">
+            <div class="avatar-menu-head"><strong>Student A</strong><span>student.a@unispace.edu</span></div>
+            <button data-action="theme">🎨 Theme Gallery</button>
+            <button data-action="reset">↺ Reset Demo Data</button>
+          </div>
+        </div>
+        <button class="icon-btn hamburger" id="hamburgerBtn" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="expense.html" class="nav-link">💳 Smart Expense</a>
+      <a href="schedule.html" class="nav-link">📅 Smart Schedule</a>
+      <a href="lien_he.html" class="nav-link active">📞 Liên hệ</a>
+    </nav>
+  </header>
+
+  <!-- Liên hệ cá nhân -->
+  <main class="container page contact-only-page">
+    <section class="card contact-card contact-only-card">
+      <div class="contact-avatar">
+        <img class="contact-avatar-img" src="assets/avatar.webp" alt="Ảnh đại diện của Lương Thị Mai Linh">
+        <span class="contact-online" aria-label="Đang trực tuyến"></span>
+      </div>
+      <p class="footer-eyebrow">LIÊN HỆ</p>
+      <h1 class="contact-name">Lương Thị Mai Linh</h1>
+      <p class="contact-role">Trang web được tạo ra dự trên nhu cầu của cá nhân mình và sinh viên</p>
+      <div class="contact-phone-box"><span class="phone-icon">☎</span><div class="phone-info"><span class="phone-label">Số điện thoại</span><a class="phone-number" href="tel:0378119474">0378 119 474</a></div></div>
+      <div class="contact-actions"><a href="tel:0378119474" class="btn btn-primary btn-lg">☎ Gọi cho mình</a><button class="btn btn-ghost btn-lg" type="button" data-copy-phone>▢ Sao chép số điện thoại</button></div>
+      <p class="contact-note">Thông tin liên hệ cá nhân của mình.</p>
+    </section>
+    <footer class="site-footer"><p>UniSpace — Your Student Life, Organized 🎓</p><p class="text-faint">Dữ liệu ứng dụng được lưu trên thiết bị của bạn.</p></footer>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

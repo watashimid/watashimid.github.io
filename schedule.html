@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniSpace — Smart Schedule | Quản lý lịch trình</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('unispace_theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </span>
+        <span class="logo-text">Uni<em>Space</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a>
+        <a href="expense.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+          Smart Expense
+        </a>
+        <a href="schedule.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Smart Schedule
+        </a>
+        <a href="lien_he.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Liên hệ
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="Đổi theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="chatBtn" title="Mở UniBot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="icon-btn language-toggle" type="button" data-lang-toggle title="Switch to English" aria-label="Switch to English">EN</button>
+        <div class="avatar-wrap">
+          <button class="avatar" id="avatarBtn" title="Tài khoản demo">SA</button>
+          <div class="avatar-menu" id="avatarMenu">
+            <div class="avatar-menu-head"><strong>Student A</strong><span>student.a@unispace.edu</span></div>
+            <button data-action="theme">🎨 Theme Gallery</button>
+            <button data-action="reset">↺ Reset Demo Data</button>
+          </div>
+        </div>
+        <button class="icon-btn hamburger" id="hamburgerBtn" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="expense.html" class="nav-link">💳 Smart Expense</a>
+      <a href="schedule.html" class="nav-link active">📅 Smart Schedule</a>
+      <a href="lien_he.html" class="nav-link">📞 Liên hệ</a>
+    </nav>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="container page">
+
+    <div class="page-head">
+      <div>
+        <h1>📅 Smart Schedule</h1>
+        <p class="subtitle">Lịch học, deadline, công việc — tất cả trong một nơi. Kéo thả để đổi giờ, bấm vào ô trống để tạo sự kiện.</p>
+      </div>
+      <div class="page-head-actions">
+        <button class="btn btn-ghost" id="importBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import Excel
+        </button>
+        <button class="btn btn-ghost" id="exportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Excel
+        </button>
+        <input type="file" id="importFile" accept=".xlsx,.xls" hidden>
+      </div>
+    </div>
+
+    <div class="schedule-layout">
+
+      <!-- Thanh bên -->
+      <aside class="schedule-sidebar">
+        <button class="btn btn-primary btn-block" id="createBtn" style="margin-bottom:16px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create
+        </button>
+
+        <!-- Mini Calendar -->
+        <div class="card mini-cal-card">
+          <div class="mini-cal-head">
+            <button class="mini-btn" id="miniPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <b id="miniMonthLabel">—</b>
+            <button class="mini-btn" id="miniNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+          <div class="mini-cal-grid" id="miniCal"></div>
+        </div>
+
+        <!-- Lọc theo loại sự kiện -->
+        <div class="card">
+          <h3 class="card-title" style="font-size:15px;margin-bottom:12px"><span class="title-icon">🎨</span>Loại sự kiện</h3>
+          <div id="typeFilters"></div>
+        </div>
+
+        <!-- Task Manager -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px">
+            <h3 class="card-title" style="font-size:15px"><span class="title-icon">✅</span>Task Manager</h3>
+            <button class="btn btn-sm btn-primary" id="addTaskBtn">+ Thêm</button>
+          </div>
+          <div id="taskList"></div>
+        </div>
+      </aside>
+
+      <!-- Khu vực lịch -->
+      <section class="schedule-main">
+        <!-- Toolbar -->
+        <div class="cal-toolbar">
+          <div class="cal-nav">
+            <button class="btn btn-ghost btn-sm" id="todayBtn">Today</button>
+            <button class="icon-btn" id="prevBtn" title="Trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button class="icon-btn" id="nextBtn" title="Sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+            <h2 class="cal-title" id="calTitle">—</h2>
+          </div>
+          <div class="cal-tools">
+            <div class="search-box cal-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input class="input" id="calSearch" placeholder="Tìm sự kiện...">
+            </div>
+            <div class="view-switch" id="viewSwitch">
+              <button data-view="day">Day</button>
+              <button data-view="week" class="active">Week</button>
+              <button data-view="month">Month</button>
+              <button data-view="agenda">Agenda</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Các chế độ xem -->
+        <div class="card cal-card">
+          <div id="viewDay" class="cal-view"></div>
+          <div id="viewWeek" class="cal-view"></div>
+          <div id="viewMonth" class="cal-view"></div>
+          <div id="viewAgenda" class="cal-view"></div>
+        </div>
+
+        <p class="form-hint" style="margin-top:12px">
+          💡 Phím tắt: <b>N</b> tạo sự kiện • <b>T</b> về hôm nay • <b>D/W/M</b> đổi chế độ xem • <b>Esc</b> đóng cửa sổ.
+          Kéo thả sự kiện để đổi thời gian. Giữ <b>Ctrl</b> rồi kéo tiêu đề ngày sang ngày khác để sao chép toàn bộ lịch trong ngày (kèm giờ, màu, nhắc nhở, địa điểm, mô tả và công việc).
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal: Tạo hoặc chỉnh sửa sự kiện -->
+  <div class="modal-overlay" id="eventModal">
+    <div class="modal wide">
+      <div class="modal-header"><h3 id="eventModalTitle">Tạo sự kiện</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="eventForm">
+        <input type="hidden" id="eventId">
+        <div class="form-group"><label>Tên sự kiện</label><input class="input" id="eventTitle" placeholder="VD: Môn ABC, Họp nhóm..." required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Ngày</label><input class="input" id="eventDate" type="date" required></div>
+          <div class="form-group"><label>Loại sự kiện</label>
+            <select class="select" id="eventType">
+              <option value="study">📚 Lịch học</option><option value="homework">✏️ Bài tập</option>
+              <option value="deadline">⏰ Deadline</option><option value="exam">📝 Thi cử</option>
+              <option value="work">💼 Làm thêm</option><option value="personal">🌿 Cá nhân</option>
+              <option value="fun">🎉 Giải trí</option><option value="group">👥 Sự kiện nhóm</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Bắt đầu</label><input class="input" id="eventStart" type="time" value="08:00" required></div>
+          <div class="form-group"><label>Kết thúc</label><input class="input" id="eventEnd" type="time" value="09:00" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="display:flex;align-items:center;gap:10px;padding-top:26px">
+            <label class="switch"><input type="checkbox" id="eventAllDay"><span class="slider"></span></label>
+            <span style="font-weight:600;font-size:14px">Sự kiện cả ngày</span>
+          </div>
+          <div class="form-group"><label>Nhắc nhở trước</label>
+            <select class="select" id="eventReminder">
+              <option value="none">Không nhắc</option><option value="5m">5 phút</option>
+              <option value="15m">15 phút</option><option value="30m">30 phút</option>
+              <option value="1h">1 giờ</option><option value="1d">1 ngày</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Địa điểm</label><input class="input" id="eventLocation" placeholder="VD: Phòng B2-305"></div>
+        <div class="form-group"><label>Mô tả</label><textarea class="textarea" id="eventDesc" placeholder="Thêm ghi chú cho sự kiện..."></textarea></div>
+        <div class="form-group"><label>Màu sự kiện</label><div class="color-picker" id="eventColors"></div></div>
+        <div class="form-group"><label>Lặp lại</label>
+          <select class="select" id="eventRecurrence">
+            <option value="none">Không lặp lại</option>
+            <option value="daily">Hằng ngày</option>
+            <option value="weekly">Hằng tuần</option>
+            <option value="monthly">Hằng tháng</option>
+            <option value="yearly">Hằng năm</option>
+            <option value="custom">Tùy chỉnh ngày trong tuần</option>
+          </select>
+        </div>
+        <div class="form-group" id="customDaysBox" style="display:none">
+          <label>Chọn các thứ lặp lại</label>
+          <div class="weekday-picker" id="customDays">
+            <button type="button" data-day="1">T2</button><button type="button" data-day="2">T3</button>
+            <button type="button" data-day="3">T4</button><button type="button" data-day="4">T5</button>
+            <button type="button" data-day="5">T6</button><button type="button" data-day="6">T7</button>
+            <button type="button" data-day="0">CN</button>
+          </div>
+          <p class="form-hint">VD: Môn A học thứ 3 và thứ 4 hằng tuần — chọn T3 và T4.</p>
+        </div>
+        <p class="form-hint" id="recurrenceHint" style="display:none;color:var(--info)">Sự kiện lặp sẽ được tạo sẵn cho 12 tuần tới để hiển thị trên lịch.</p>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="eventDeleteBtn" style="margin-right:auto;display:none">Xóa sự kiện</button>
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="eventSaveBtn">Lưu sự kiện</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Chi tiết sự kiện -->
+  <div class="modal-overlay" id="eventDetailModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Chi tiết sự kiện</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body" id="eventDetailBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="eventCopyBtn">Sao chép</button>
+        <button class="btn btn-danger" id="eventDetailDeleteBtn">Xóa</button>
+        <button class="btn btn-primary" id="eventEditBtn">Chỉnh sửa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Công việc -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal">
+      <div class="modal-header"><h3 id="taskModalTitle">Thêm công việc</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="taskForm">
+        <input type="hidden" id="taskId">
+        <div class="form-group"><label>Tên công việc</label><input class="input" id="taskTitle" placeholder="VD: Ôn thi Môn ABC" required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Deadline</label><input class="input" id="taskDeadline" type="date" required></div>
+          <div class="form-group"><label>Mức ưu tiên</label>
+            <select class="select" id="taskPriority"><option value="low">Thấp</option><option value="medium" selected>Trung bình</option><option value="high">Cao</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Gắn với môn học</label><input class="input" id="taskSubject" placeholder="VD: Web Design"></div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="taskSaveBtn">Lưu công việc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Xem trước Import Excel -->
+  <div class="modal-overlay" id="importModal">
+    <div class="modal wide">
+      <div class="modal-header"><h3>Xem trước dữ liệu Import</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div id="importSummary"></div>
+        <div class="import-table-wrap"><table class="import-table" id="importTable"></table></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="importConfirmBtn">Xác nhận Import</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

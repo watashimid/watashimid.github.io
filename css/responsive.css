@@ -1,0 +1,115 @@
+/* ---------- LAPTOP (<= 1100px) ---------- */
+@container viewport (max-width: 1100px) {
+  .dashboard-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .schedule-layout { grid-template-columns: 260px 1fr; }
+  .quick-actions { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .contact-layout { grid-template-columns: 340px 1fr; }
+}
+
+/* ---------- TABLET (<= 860px) ---------- */
+@container viewport (max-width: 860px) {
+  .nav-links { display: none; }
+  .hamburger { display: grid; }
+  .nav-logo .logo-text { font-size: 19px; }
+
+  .dashboard-masonry { grid-template-columns: 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+  .welcome-card { flex-direction: column; align-items: flex-start; padding: 24px; }
+  .welcome-art { display: none; }
+  .welcome-text h1 { font-size: 24px; }
+
+  .schedule-layout { grid-template-columns: 1fr; }
+  .schedule-sidebar { order: 2; }
+  .schedule-main { order: 1; }
+
+  .contact-layout { grid-template-columns: 1fr; }
+  .feature-list { grid-template-columns: 1fr; }
+
+  .cal-toolbar { flex-direction: column; align-items: stretch; }
+  .cal-tools { justify-content: space-between; }
+  .cal-search { flex: 1; width: auto; }
+
+  .theme-grid { grid-template-columns: repeat(2, 1fr); }
+  .page-head h1 { font-size: 23px; }
+}
+
+/* ---------- SMARTPHONE (<= 600px) ---------- */
+@container viewport (max-width: 600px) {
+  .container { padding: 0 14px; }
+  .page { padding: 18px 0 60px; }
+  .card { padding: 16px; border-radius: var(--radius-md); }
+
+  .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-value { font-size: 19px; }
+  .fin-stats { grid-template-columns: 1fr; gap: 8px; }
+  .balance-value { font-size: 25px; }
+
+  .quick-actions { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .qa-btn { padding: 14px 8px; font-size: 12.5px; }
+  .qa-icon { width: 40px; height: 40px; font-size: 19px; }
+
+  /* Form */
+  .form-row { grid-template-columns: 1fr; }
+  .modal { max-height: 92vh; }
+  .modal-header { padding: 16px 18px 0; }
+  .modal-body { padding: 14px 18px 18px; }
+  .modal-footer { padding: 0 18px 18px; flex-wrap: wrap; }
+
+  /* Danh sách giao dịch: ẩn nút thao tác phụ, giữ lại trên mobile bằng cách luôn hiện */
+  .tx-actions { opacity: 1; }
+  .tx-amount { font-size: 13.5px; }
+  .tx-icon { width: 38px; height: 38px; font-size: 17px; }
+
+  /* Bộ lọc */
+  .filter-bar { flex-direction: column; }
+  .filter-select { width: 100%; }
+  .wallet-add-form { flex-direction: column; align-items: stretch; }
+
+  /* Lịch: thu nhỏ lưới giờ */
+  .time-grid, .cal-head-row, .allday-row { grid-template-columns: 44px 1fr; }
+  .tg-hour { font-size: 9.5px; padding-right: 5px; }
+  .cal-event { font-size: 10.5px; padding: 3px 5px; }
+  .cal-event .ce-time { display: none; }
+  .month-cell { min-height: 74px; padding: 5px; }
+  .month-event-chip { font-size: 9.5px; padding: 1.5px 5px; }
+  .month-dow { font-size: 9.5px; }
+  .agenda-item .ai-time { width: 86px; font-size: 11.5px; }
+  .agenda-item .ai-loc { display: none; }
+  .cal-title { font-size: 17px; }
+  .view-switch button { padding: 6px 11px; font-size: 12px; }
+
+  /* Chatbox không che nội dung chính */
+  .chat-panel { right: 10px; bottom: 84px; width: calc(100vw - 20px); height: min(520px, calc(100vh - 120px)); }
+  .chat-fab { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+
+  /* Toast */
+  .toast-container { top: 74px; right: 12px; left: 12px; max-width: none; }
+
+  /* Contact */
+  .contact-actions { flex-direction: column; }
+  .contact-card { padding: 26px 18px; }
+
+  /* Group expense */
+  .group-card { flex-wrap: wrap; }
+  .add-member-form { flex-direction: column; }
+
+  /* Calculator */
+  .calc-btn { padding: 11px 0; font-size: 15px; }
+
+  /* Notes */
+  .notes-grid { grid-template-columns: 1fr; }
+  .note-card .note-actions { opacity: 1; }
+}
+
+/* ---------- MÀN HÌNH RẤT NHỎ (<= 400px) ---------- */
+@container viewport (max-width: 400px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .nav-inner { padding: 0 12px; gap: 10px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .avatar { width: 36px; height: 36px; }
+  .theme-grid { grid-template-columns: 1fr; }
+  .welcome-chips .chip { font-size: 12px; padding: 7px 11px; }
+}

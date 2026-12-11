@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniSpace — Smart Expense | Quản lý thu chi</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('unispace_theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/expense.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </span>
+        <span class="logo-text">Uni<em>Space</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </a>
+        <a href="expense.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+          Smart Expense
+        </a>
+        <a href="schedule.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Smart Schedule
+        </a>
+        <a href="lien_he.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Liên hệ
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" title="Đổi theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="chatBtn" title="Mở UniBot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="icon-btn language-toggle" type="button" data-lang-toggle title="Switch to English" aria-label="Switch to English">EN</button>
+        <div class="avatar-wrap">
+          <button class="avatar" id="avatarBtn" title="Tài khoản demo">SA</button>
+          <div class="avatar-menu" id="avatarMenu">
+            <div class="avatar-menu-head"><strong>Student A</strong><span>student.a@unispace.edu</span></div>
+            <button data-action="theme">🎨 Theme Gallery</button>
+            <button data-action="reset">↺ Reset Demo Data</button>
+          </div>
+        </div>
+        <button class="icon-btn hamburger" id="hamburgerBtn" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="expense.html" class="nav-link active">💳 Smart Expense</a>
+      <a href="schedule.html" class="nav-link">📅 Smart Schedule</a>
+      <a href="lien_he.html" class="nav-link">📞 Liên hệ</a>
+    </nav>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="container page">
+
+    <div class="page-head">
+      <div>
+        <h1>💳 Smart Expense</h1>
+        <p class="subtitle">Quản lý thu chi thông minh — tiêu tiền có kế hoạch, sống chill không lo.</p>
+      </div>
+      <div class="page-head-actions">
+        <button class="btn btn-ghost" id="importBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import Excel
+        </button>
+        <button class="btn btn-ghost" id="exportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Excel
+        </button>
+        <input type="file" id="importFile" accept=".xlsx,.xls" hidden>
+        <button class="btn btn-primary" id="addTxBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm giao dịch
+        </button>
+      </div>
+    </div>
+
+    <!-- TỔNG QUAN TÀI CHÍNH -->
+    <div class="grid-4 stat-row">
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span>
+        <div class="stat-label">Tổng số dư</div><div class="stat-value text-primary" id="ovBalance">0 ₫</div>
+        <div class="stat-sub">Tất cả thời gian</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+        <div class="stat-label">Tổng thu</div><div class="stat-value text-income" id="ovIncome">0 ₫</div>
+        <div class="stat-sub" id="ovIncomeSub">Tháng này</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span>
+        <div class="stat-label">Tổng chi</div><div class="stat-value text-expense" id="ovExpense">0 ₫</div>
+        <div class="stat-sub" id="ovExpenseSub">Tháng này</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--warning)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <div class="stat-label">Chi hôm nay</div><div class="stat-value" id="ovToday">0 ₫</div>
+        <div class="stat-sub" id="ovTodaySub">—</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--info)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+        <div class="stat-label">Chi tuần này</div><div class="stat-value" id="ovWeek">0 ₫</div>
+        <div class="stat-sub">7 ngày gần nhất</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--accent)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <div class="stat-label">Chi tháng này</div><div class="stat-value" id="ovMonth">0 ₫</div>
+        <div class="stat-sub" id="ovMonthSub">—</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--success)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div class="stat-label">Ngân sách còn lại</div><div class="stat-value text-primary" id="ovBudget">0 ₫</div>
+        <div class="stat-sub" id="ovBudgetSub">Tháng này</div>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-icon" style="background:var(--primary)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="stat-label">Chi tiêu nhiều nhất</div><div class="stat-value" id="ovTopCat" style="font-size:19px;">—</div>
+        <div class="stat-sub" id="ovTopCatSub">Theo danh mục</div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs" id="expenseTabs">
+      <button class="tab-btn active" data-tab="transactions">🧾 Giao dịch</button>
+      <button class="tab-btn" data-tab="budgets">🎯 Ngân sách</button>
+      <button class="tab-btn" data-tab="categories">🏷️ Danh mục</button>
+      <button class="tab-btn" data-tab="groups">👥 Group Expense</button>
+      <button class="tab-btn" data-tab="reports">📊 Báo cáo</button>
+      <button class="tab-btn" data-tab="wallets">👛 Ví</button>
+    </div>
+
+    <!-- PANEL: GIAO DỊCH -->
+    <section class="tab-panel active" id="panel-transactions">
+      <div class="card">
+        <div class="filter-bar">
+          <div class="search-box" style="flex:1;min-width:200px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="input" id="txSearch" placeholder="Tìm theo tên, ghi chú, tag...">
+          </div>
+          <select class="select filter-select" id="txTypeFilter">
+            <option value="all">Tất cả loại</option><option value="income">Thu nhập</option><option value="expense">Chi tiêu</option>
+          </select>
+          <select class="select filter-select" id="txCatFilter"><option value="all">Tất cả danh mục</option></select>
+          <select class="select filter-select" id="txTimeFilter">
+            <option value="all">Mọi thời gian</option><option value="today">Hôm nay</option>
+            <option value="week">7 ngày qua</option><option value="month">Tháng này</option><option value="year">Năm nay</option>
+          </select>
+        </div>
+        <div class="tx-summary" id="txSummary"></div>
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: NGÂN SÁCH -->
+    <section class="tab-panel" id="panel-budgets">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-icon">🎯</span>Ngân sách theo tháng</h2>
+          <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+            <input type="month" class="input" id="budgetMonth" style="width:auto">
+            <button class="btn btn-primary btn-sm" id="addBudgetBtn">+ Thêm ngân sách</button>
+          </div>
+        </div>
+        <div class="budget-overview" id="budgetOverview"></div>
+        <div id="budgetList"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: DANH MỤC -->
+    <section class="tab-panel" id="panel-categories">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-icon">🏷️</span>Quản lý danh mục</h2>
+          <button class="btn btn-primary btn-sm" id="addCatBtn">+ Thêm danh mục</button>
+        </div>
+        <div class="cat-type-toggle">
+          <button class="tab-btn active" data-cattype="expense">Chi tiêu</button>
+          <button class="tab-btn" data-cattype="income">Thu nhập</button>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: GROUP EXPENSE -->
+    <section class="tab-panel" id="panel-groups">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-icon">👥</span>Group Expense — Chia tiền nhóm</h2>
+          <button class="btn btn-primary btn-sm" id="addGroupBtn">+ Tạo nhóm mới</button>
+        </div>
+        <div id="groupList"></div>
+      </div>
+      <div class="card" id="groupDetailCard" style="display:none;margin-top:20px">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-icon">🧾</span><span id="groupDetailName">Chi tiết nhóm</span></h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-sm btn-accent" id="addGroupExpenseBtn">+ Thêm khoản chi chung</button>
+            <button class="btn btn-sm btn-danger" id="deleteGroupBtn">Xóa nhóm</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3 class="mini-title">Thành viên</h3>
+            <div id="groupMembers"></div>
+            <form class="add-member-form" id="addMemberForm">
+              <input class="input" id="newMemberName" placeholder="Tên thành viên mới..." required>
+              <button class="btn btn-ghost btn-sm" type="submit">Thêm</button>
+            </form>
+          </div>
+          <div>
+            <h3 class="mini-title">Bảng đối soát công nợ</h3>
+            <div id="groupSettlement"></div>
+            <h3 class="mini-title">Gợi ý thanh toán tối ưu</h3>
+            <div id="groupSuggestions"></div>
+          </div>
+        </div>
+        <h3 class="mini-title" style="margin-top:22px;">Các khoản chi chung</h3>
+        <div id="groupExpenses"></div>
+      </div>
+    </section>
+
+    <!-- PANEL: BÁO CÁO -->
+    <section class="tab-panel" id="panel-reports">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title"><span class="title-icon">🥧</span>Chi tiêu theo danh mục</h2></div>
+          <div class="chart-wrap chart-lg"><canvas id="chartCategory"></canvas></div>
+          <div id="catRanking"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title"><span class="title-icon">📊</span>Thu & Chi theo tháng</h2></div>
+          <div class="chart-wrap chart-lg"><canvas id="chartMonthly"></canvas></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-icon">📈</span>Dòng tiền theo thời gian</h2>
+          <select class="select" id="reportRange" style="width:auto">
+            <option value="7">7 ngày qua</option><option value="30" selected>30 ngày qua</option><option value="90">90 ngày qua</option>
+          </select>
+        </div>
+        <div class="chart-wrap chart-lg"><canvas id="chartTrend"></canvas></div>
+      </div>
+    </section>
+
+    <!-- PANEL: VÍ -->
+    <section class="tab-panel" id="panel-wallets">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="title-icon">👛</span><span data-i18n>Ví &amp; số dư</span></h2>
+        </div>
+        <form class="wallet-add-form" id="walletForm">
+          <div class="form-group">
+            <label for="walletName" data-i18n>Tên ví</label>
+            <input class="input" id="walletName" maxlength="40" placeholder="Ví dụ: Tiền mặt, MBBANK..." required data-i18n>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n>Thêm ví</button>
+        </form>
+        <div class="wallet-grid" id="walletList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Giao dịch -->
+  <div class="modal-overlay" id="txModal">
+    <div class="modal">
+      <div class="modal-header"><h3 id="txModalTitle">Thêm giao dịch</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="txForm">
+        <input type="hidden" id="txId">
+        <div class="form-group">
+          <label>Loại giao dịch</label>
+          <div class="type-toggle">
+            <button type="button" class="type-btn active-expense" id="txTypeExpense">Chi tiêu</button>
+            <button type="button" class="type-btn" id="txTypeIncome">Thu nhập</button>
+          </div>
+        </div>
+        <div class="form-group"><label>Tên giao dịch</label><input class="input" id="txName" placeholder="VD: Ăn trưa, Mua sách..." required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Số tiền (₫)</label><input class="input" id="txAmount" type="number" min="0" placeholder="VD: 35000" required></div>
+          <div class="form-group"><label>Ngày</label><input class="input" id="txDate" type="date" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Danh mục</label><select class="select" id="txCategory"></select></div>
+          <div class="form-group"><label>Ví / Tài khoản</label>
+            <select class="select" id="txWallet"></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Ghi chú</label><input class="input" id="txNote" placeholder="Ghi chú thêm (không bắt buộc)"></div>
+        <div class="form-group"><label>Tags (cách nhau bằng dấu phẩy)</label><input class="input" id="txTags" placeholder="VD: bạn bè, học tập"></div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="txSaveBtn">Lưu giao dịch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Chi tiết giao dịch -->
+  <div class="modal-overlay" id="txDetailModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Chi tiết giao dịch</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body" id="txDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Ngân sách -->
+  <div class="modal-overlay" id="budgetModal">
+    <div class="modal">
+      <div class="modal-header"><h3 id="budgetModalTitle">Thêm ngân sách</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="budgetForm">
+        <input type="hidden" id="budgetId">
+        <div class="form-row">
+          <div class="form-group"><label>Tháng</label><input class="input" id="budgetMonthInput" type="month" required></div>
+          <div class="form-group"><label>Danh mục chi tiêu</label><select class="select" id="budgetCategory"></select></div>
+        </div>
+        <div class="form-group"><label>Giới hạn (₫)</label><input class="input" id="budgetLimit" type="number" min="0" placeholder="VD: 1500000" required></div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="budgetSaveBtn">Lưu ngân sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Danh mục -->
+  <div class="modal-overlay" id="catModal">
+    <div class="modal">
+      <div class="modal-header"><h3 id="catModalTitle">Thêm danh mục</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="catForm">
+        <input type="hidden" id="catId">
+        <div class="form-group"><label>Tên danh mục</label><input class="input" id="catName" placeholder="VD: Ăn uống" required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Loại</label>
+            <select class="select" id="catType"><option value="expense">Chi tiêu</option><option value="income">Thu nhập</option></select>
+          </div>
+          <div class="form-group"><label>Icon (emoji)</label><input class="input" id="catIcon" value="📦" maxlength="2"></div>
+        </div>
+        <div class="form-group"><label>Màu sắc</label><div class="color-picker" id="catColors"></div></div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="catSaveBtn">Lưu danh mục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tạo nhóm -->
+  <div class="modal-overlay" id="groupModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Tạo nhóm chia tiền</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="groupForm">
+        <div class="form-group"><label>Tên nhóm</label><input class="input" id="groupName" placeholder="VD: Nhóm đồ án Web" required></div>
+        <div class="form-group"><label>Thành viên (mỗi tên một dòng)</label>
+          <textarea class="textarea" id="groupMembersInput" placeholder="Student A&#10;Minh Anh&#10;Tuấn Kiệt" required></textarea>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="groupSaveBtn">Tạo nhóm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Khoản chi chung -->
+  <div class="modal-overlay" id="groupExpenseModal">
+    <div class="modal">
+      <div class="modal-header"><h3>Thêm khoản chi chung</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <form class="modal-body" id="groupExpenseForm">
+        <div class="form-group"><label>Tên khoản chi</label><input class="input" id="geTitle" placeholder="VD: Ăn tối, Mua đồ dùng chung..." required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Số tiền (₫)</label><input class="input" id="geAmount" type="number" min="0" required></div>
+          <div class="form-group"><label>Người thanh toán</label><select class="select" id="gePayer"></select></div>
+        </div>
+        <div class="form-group"><label>Cách chia</label>
+          <select class="select" id="geSplitMode">
+            <option value="equal">Chia đều</option>
+            <option value="ratio">Chia theo tỷ lệ</option>
+            <option value="custom">Chia theo số tiền tùy chỉnh</option>
+          </select>
+        </div>
+        <div class="form-group" id="geSplitBox" style="display:none">
+          <label id="geSplitLabel">Nhập tỷ lệ / số tiền cho từng người</label>
+          <div id="geSplitInputs"></div>
+          <p class="form-hint" id="geSplitHint"></p>
+        </div>
+      </form>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="geSaveBtn">Lưu khoản chi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Xem trước Import Excel -->
+  <div class="modal-overlay" id="importModal">
+    <div class="modal wide">
+      <div class="modal-header"><h3>Xem trước dữ liệu Import</h3>
+        <button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div id="importSummary"></div>
+        <div class="import-table-wrap"><table class="import-table" id="importTable"></table></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close>Hủy</button>
+        <button class="btn btn-primary" id="importConfirmBtn">Xác nhận Import</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/excel.js"></script>
+  <script src="js/expense.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

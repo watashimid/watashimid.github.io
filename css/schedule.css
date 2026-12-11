@@ -1,0 +1,249 @@
+/* ---------- BỐ CỤC 2 CỘT ---------- */
+.schedule-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+.schedule-sidebar { display: flex; flex-direction: column; gap: 16px; }
+.schedule-main { min-width: 0; }
+
+/* ---------- TOOLBAR ---------- */
+.cal-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.cal-nav { display: flex; align-items: center; gap: 8px; }
+.cal-title { font-size: 21px; font-weight: 800; margin-left: 8px; letter-spacing: -.4px; }
+.cal-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cal-search { width: 210px; }
+.view-switch {
+  display: flex; background: var(--card);
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 4px;
+}
+.view-switch button {
+  padding: 7px 16px; border-radius: var(--radius-pill);
+  font-weight: 700; font-size: 13px; color: var(--text-soft);
+  transition: all .2s ease;
+}
+.view-switch button:hover { color: var(--primary); }
+.view-switch button.active { background: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+
+/* ---------- MINI CALENDAR ---------- */
+.mini-cal-card { padding: 16px; }
+.mini-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.mini-cal-head b { font-size: 14.5px; }
+.mini-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.mini-cal-grid .mc-dow {
+  text-align: center; font-size: 10.5px; font-weight: 800;
+  color: var(--text-faint); padding: 4px 0;
+}
+.mini-cal-grid .mc-day {
+  aspect-ratio: 1; display: grid; place-items: center;
+  font-size: 12.5px; font-weight: 600; border-radius: 9px;
+  color: var(--text-soft); position: relative;
+  transition: all .15s ease;
+}
+.mini-cal-grid .mc-day:hover { background: var(--primary-soft); color: var(--primary); }
+.mini-cal-grid .mc-day.other-month { color: var(--text-faint); opacity: .55; }
+.mini-cal-grid .mc-day.today { background: var(--primary); color: #fff; font-weight: 800; }
+.mini-cal-grid .mc-day.selected { outline: 2px solid var(--accent); outline-offset: -2px; }
+.mini-cal-grid .mc-day.has-event::after {
+  content: ''; position: absolute; bottom: 4px;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+}
+.mini-cal-grid .mc-day.today.has-event::after { background: #fff; }
+
+/* ---------- LỌC LOẠI SỰ KIỆN ---------- */
+.type-filter-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 4px; font-size: 14px; font-weight: 600;
+  cursor: pointer; border-radius: 8px;
+}
+.type-filter-item:hover { background: var(--card-hover); }
+.type-filter-item .tf-dot { width: 13px; height: 13px; border-radius: 4px; flex-shrink: 0; }
+.type-filter-item .tf-count { margin-left: auto; font-size: 12px; color: var(--text-faint); }
+.type-filter-item.off { opacity: .45; }
+
+/* ---------- TASK LIST ---------- */
+.task-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 4px; border-bottom: 1px solid var(--border);
+}
+.task-item:last-child { border-bottom: none; }
+.task-check {
+  width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
+  border: 2px solid var(--border); display: grid; place-items: center;
+  color: #fff; font-size: 13px; margin-top: 1px;
+  transition: all .2s ease;
+}
+.task-check:hover { border-color: var(--success); }
+.task-check.done { background: var(--success); border-color: var(--success); }
+.task-info { flex: 1; min-width: 0; }
+.task-title { font-weight: 600; font-size: 13.5px; line-height: 1.4; }
+.task-title.done { text-decoration: line-through; color: var(--text-faint); }
+.task-meta { font-size: 11.5px; color: var(--text-faint); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.prio { font-weight: 800; font-size: 10.5px; padding: 1px 7px; border-radius: 99px; }
+.prio-high { background: var(--danger-soft); color: var(--danger); }
+.prio-medium { background: var(--warning-soft); color: var(--warning); }
+.prio-low { background: var(--info-soft); color: var(--info); }
+
+/* ---------- CALENDAR CARD ---------- */
+.cal-card { padding: 0; overflow: hidden; }
+.cal-view { display: none; }
+.cal-view.active { display: block; animation: fadeIn .3s ease; }
+
+/* ---------- WEEK / DAY VIEW ---------- */
+.time-grid { display: grid; grid-template-columns: 56px 1fr; }
+.time-gutter { border-right: 1px solid var(--border); }
+.time-gutter .tg-hour {
+  height: 52px; font-size: 11px; color: var(--text-faint);
+  text-align: right; padding: 4px 8px 0 0; font-weight: 600;
+}
+.days-area { display: grid; }
+.days-area.week { grid-template-columns: repeat(7, 1fr); }
+.days-area.day { grid-template-columns: 1fr; }
+.day-col { position: relative; border-right: 1px solid var(--border); }
+.day-col:last-child { border-right: none; }
+.day-col.today-col { background: var(--primary-soft); }
+.day-col .slot {
+  height: 52px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .12s ease;
+}
+.day-col .slot:hover { background: var(--card-hover); }
+.day-col.drop-target { background: var(--accent-soft); }
+
+.cal-head-row { display: grid; grid-template-columns: 56px 1fr; border-bottom: 1px solid var(--border); }
+.cal-head-days { display: grid; }
+.cal-head-days.week { grid-template-columns: repeat(7, 1fr); }
+.cal-head-days.day { grid-template-columns: 1fr; }
+.cal-head-day { text-align: center; padding: 10px 4px; cursor: pointer; }
+.cal-head-day:hover { background: var(--card-hover); }
+.cal-head-day .chd-dow { font-size: 11px; font-weight: 800; color: var(--text-faint); text-transform: uppercase; letter-spacing: .5px; }
+.cal-head-day .chd-num {
+  display: inline-grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  font-size: 17px; font-weight: 800; margin-top: 3px;
+}
+.cal-head-day.today .chd-num { background: var(--primary); color: #fff; }
+
+/* Khối sự kiện trong lưới giờ */
+.cal-event {
+  position: absolute; left: 4px; right: 4px;
+  border-radius: 9px; padding: 5px 8px;
+  font-size: 12px; line-height: 1.35;
+  color: #fff; cursor: grab; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .12s ease, box-shadow .12s ease;
+  z-index: 2;
+}
+.cal-event:hover { transform: scale(1.03); box-shadow: var(--shadow-md); z-index: 5; }
+.cal-event:active { cursor: grabbing; }
+.cal-event.dragging { opacity: .55; }
+.cal-event .ce-title { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-event .ce-time { opacity: .9; font-size: 11px; }
+.cal-event.allday-event { position: static; margin: 3px 4px; }
+
+/* Hàng sự kiện cả ngày */
+.allday-row { display: grid; grid-template-columns: 56px 1fr; border-bottom: 1px solid var(--border); }
+.allday-label { font-size: 11px; color: var(--text-faint); text-align: right; padding: 8px 8px 0 0; font-weight: 700; }
+.allday-days { display: grid; }
+.allday-days.week { grid-template-columns: repeat(7, 1fr); }
+.allday-days.day { grid-template-columns: 1fr; }
+.allday-days .day-col { border-right: 1px solid var(--border); min-height: 8px; }
+
+/* Đường kẻ giờ hiện tại */
+.now-line {
+  position: absolute; left: 0; right: 0; height: 2.5px;
+  background: var(--danger); z-index: 4; pointer-events: none;
+}
+.now-line::before {
+  content: ''; position: absolute; left: -5px; top: -4px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--danger);
+}
+
+/* ---------- MONTH VIEW ---------- */
+.month-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.month-dow {
+  text-align: center; padding: 10px 0;
+  font-size: 11.5px; font-weight: 800; color: var(--text-faint);
+  text-transform: uppercase; letter-spacing: .6px;
+  border-bottom: 1px solid var(--border);
+}
+.month-cell {
+  min-height: 104px; padding: 7px 8px;
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .12s ease;
+}
+.month-cell:nth-child(7n) { border-right: none; }
+.month-cell:hover { background: var(--card-hover); }
+.month-cell.other-month { background: var(--bg); }
+.month-cell.other-month .mc-num { color: var(--text-faint); }
+.month-cell.today-cell .mc-num { background: var(--primary); color: #fff; }
+.mc-num {
+  display: inline-grid; place-items: center;
+  min-width: 26px; height: 26px; border-radius: 50%;
+  font-size: 13px; font-weight: 700; padding: 0 4px;
+}
+.month-events { margin-top: 5px; display: flex; flex-direction: column; gap: 3px; }
+.month-event-chip {
+  font-size: 11px; font-weight: 700; color: #fff;
+  padding: 2.5px 7px; border-radius: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  cursor: pointer;
+}
+.month-event-chip:hover { filter: brightness(1.12); }
+.month-more { font-size: 11px; font-weight: 700; color: var(--primary); padding: 1px 4px; }
+
+/* ---------- AGENDA VIEW ---------- */
+.agenda-day { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.agenda-day:last-child { border-bottom: none; }
+.agenda-day-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.agenda-date-badge {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: var(--primary-soft); color: var(--primary);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.agenda-date-badge b { font-size: 18px; line-height: 1; }
+.agenda-date-badge span { font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.agenda-day-head h4 { font-size: 15.5px; }
+.agenda-day-head p { font-size: 12.5px; color: var(--text-faint); }
+.agenda-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background .12s ease;
+}
+.agenda-item:hover { background: var(--card-hover); }
+.agenda-item .ai-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.agenda-item .ai-time { font-size: 12.5px; font-weight: 700; color: var(--text-soft); width: 108px; flex-shrink: 0; }
+.agenda-item .ai-title { flex: 1; font-weight: 600; font-size: 14px; min-width: 0; }
+.agenda-item .ai-loc { font-size: 12px; color: var(--text-faint); }
+
+/* ---------- WEEKDAY PICKER (lặp lại tùy chỉnh) ---------- */
+.weekday-picker { display: flex; gap: 7px; flex-wrap: wrap; }
+.weekday-picker button {
+  width: 44px; height: 40px; border-radius: 11px;
+  border: 1.5px solid var(--border); font-weight: 800; font-size: 13px;
+  color: var(--text-soft); background: var(--bg);
+  transition: all .15s ease;
+}
+.weekday-picker button:hover { border-color: var(--primary); color: var(--primary); }
+.weekday-picker button.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- CHI TIẾT SỰ KIỆN ---------- */
+.event-detail-hero {
+  border-radius: var(--radius-md); padding: 16px 18px;
+  color: #fff; margin-bottom: 16px;
+}
+.event-detail-hero h4 { font-size: 18px; margin-bottom: 4px; }
+.event-detail-hero p { font-size: 13px; opacity: .92; }
+.detail-row { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+.detail-row:last-child { border-bottom: none; }
+.detail-row .dr-icon { font-size: 16px; flex-shrink: 0; }
+.detail-row .dr-label { color: var(--text-soft); width: 96px; flex-shrink: 0; }
+.detail-row .dr-value { font-weight: 600; flex: 1; }
+
+/* ---------- CTRL + DRAG: SAO CHÉP LỊCH NGUYÊN NGÀY ---------- */
+.cal-head-day[draggable="true"], .month-cell[draggable="true"] { cursor: grab; }
+.cal-head-day.copying-day, .month-cell.copying-day { opacity: .5; cursor: grabbing; }
+.day-col.copy-target, .month-cell.copy-target {
+  outline: 2px dashed var(--primary); outline-offset: -3px;
+  background-color: var(--primary-soft); transition: background-color .15s ease;
+}
