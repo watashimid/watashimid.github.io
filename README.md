@@ -1,5 +1,6 @@
 # UniSpace — Student Hub
 Dự án website UniSpace gồm đúng 4 trang chính, chạy trực tiếp bằng VS Code Live Server
+trang web chỉ mang tính tham khảo, là bài tập thực hành của môn web design
 
 Có thể mở trực tiếp `index.html` trong trình duyệt, nhưng Live Server được khuyến nghị để các chức năng hoạt động ổn định.
 ## Các trang
